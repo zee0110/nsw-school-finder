@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="filters" method="get" action="{{ url_for('main.index') }}">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search by school or suburb…" aria-label="Search">
+  <select name="sector" aria-label="Sector">
+    <option value="">All sectors</option>
+    {% for s in sectors %}
+      <option value="{{ s }}" {{ 'selected' if s == sector }}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <select name="level" aria-label="Level">
+    <option value="">All levels</option>
+    {% for l in levels %}
+      <option value="{{ l }}" {{ 'selected' if l == level }}>{{ l }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Search</button>
+</form>
+
+<p class="result-count">{{ total }} school{{ '' if total == 1 else 's' }} found</p>
+
+{% if schools %}
+<table class="schools">
+  <thead>
+    <tr><th>Name</th><th>Suburb</th><th>Sector</th><th>Level</th><th>Enrolments</th></tr>
+  </thead>
+  <tbody>
+    {% for school in schools %}
+    <tr>
+      <td><a href="{{ url_for('main.school_detail', code=school.code) }}">{{ school.name }}</a></td>
+      <td>{{ school.suburb }}</td>
+      <td><span class="badge badge-{{ school.sector|lower }}">{{ school.sector }}</span></td>
+      <td>{{ school.level }}</td>
+      <td class="num">{{ school.enrolments }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No schools match your filters. Try broadening your search.</p>
+{% endif %}
+{% endblock %}

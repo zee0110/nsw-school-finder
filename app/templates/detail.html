@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ school.name }} — NSW School Finder{% endblock %}
+{% block content %}
+<a href="{{ url_for('main.index') }}" class="back">&larr; Back to search</a>
+<article class="detail">
+  <h1>{{ school.name }}</h1>
+  <span class="badge badge-{{ school.sector|lower }}">{{ school.sector }}</span>
+  <dl>
+    <dt>Suburb</dt><dd>{{ school.suburb }}</dd>
+    <dt>Level</dt><dd>{{ school.level }}</dd>
+    <dt>Enrolments</dt><dd>{{ school.enrolments }}</dd>
+    <dt>Coordinates</dt><dd>{{ "%.4f"|format(school.latitude) }}, {{ "%.4f"|format(school.longitude) }}</dd>
+    <dt>School code</dt><dd>{{ school.code }}</dd>
+  </dl>
+  <a class="map-link" href="https://www.openstreetmap.org/?mlat={{ school.latitude }}&mlon={{ school.longitude }}#map=15/{{ school.latitude }}/{{ school.longitude }}" target="_blank" rel="noopener">View on map &rarr;</a>
+</article>
+{% endblock %}

@@ -1,0 +1,73 @@
+:root {
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+
+header {
+  background: var(--primary-dark);
+  color: white;
+  padding: 1.25rem 0;
+}
+header .container { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.logo { color: white; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.tagline { color: #cbd5e1; font-size: 0.9rem; }
+
+main { padding: 2rem 0; min-height: 60vh; }
+
+.filters {
+  display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  background: var(--surface); padding: 1rem; border-radius: 10px; border: 1px solid var(--border);
+}
+.filters input[type="text"] { flex: 1; min-width: 200px; }
+.filters input, .filters select, .filters button {
+  padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem;
+}
+.filters button {
+  background: var(--primary); color: white; border: none; cursor: pointer; font-weight: 600;
+}
+.filters button:hover { background: var(--primary-dark); }
+
+.result-count { color: var(--muted); margin-bottom: 1rem; }
+
+table.schools {
+  width: 100%; border-collapse: collapse; background: var(--surface);
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+}
+.schools th, .schools td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+.schools th { background: #f1f5f9; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+.schools tr:last-child td { border-bottom: none; }
+.schools a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.schools a:hover { text-decoration: underline; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge-government { background: #dbeafe; color: #1e40af; }
+.badge-catholic { background: #fef3c7; color: #92400e; }
+.badge-independent { background: #dcfce7; color: #166534; }
+
+.empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+
+.detail { background: var(--surface); padding: 2rem; border-radius: 10px; border: 1px solid var(--border); }
+.detail h1 { margin-bottom: 0.5rem; }
+.detail dl { display: grid; grid-template-columns: 140px 1fr; gap: 0.5rem 1rem; margin: 1.5rem 0; }
+.detail dt { color: var(--muted); font-weight: 600; }
+.map-link, .back { color: var(--primary); text-decoration: none; font-weight: 600; }
+.back { display: inline-block; margin-bottom: 1rem; }
+
+footer { background: var(--surface); border-top: 1px solid var(--border); padding: 1.5rem 0; color: var(--muted); font-size: 0.9rem; }

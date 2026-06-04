@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NSW School Finder{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="{{ url_for('main.index') }}" class="logo">NSW School Finder</a>
+      <span class="tagline">Find government, Catholic &amp; independent schools across NSW</span>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <div class="container">
+      <p>Illustrative sample data. Built with Flask. &copy; 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

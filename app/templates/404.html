@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Not found — NSW School Finder{% endblock %}
+{% block content %}
+<div class="empty">
+  <h1>404 — School not found</h1>
+  <p><a href="{{ url_for('main.index') }}">Return to search</a></p>
+</div>
+{% endblock %}
